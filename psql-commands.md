@@ -1,0 +1,1 @@
+sudo -u postgres psql - connect to database localy
