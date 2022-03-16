@@ -1,0 +1,1 @@
+grep --color -rnw '/Users/dsavchuk/gh/ucs-ansible' -e '- name: QUADRA-01' - paints with color recursively founded text which specified after argument  -e in folder wich specified after arguments -rnw
