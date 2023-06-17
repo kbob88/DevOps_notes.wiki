@@ -27,6 +27,29 @@ EOF
 ### Redirect **stdin** from file
 `some-script.sh < sometext.txt` - will redirect content of file to **stdin** like it typed in cmd.
 
+# Pipes
+
+### Redirection of streams
+`first-app | second-app | third-app` - will redirect **stdout** from **first-app** to (->) **stdin** of **second-app** than redirect **stdout** from of **second-app** to (->) **stdin** of **third-app**. _Example:_ `cat /etc/passwd | grep '/bin/zsh' | less`
+
+# Network
+### Download files with **wget**
+`wget https://some-site.com/file.jpg` - will download file to existing directory
+
+`wget -P ~/Desktop/pictures  https://some-site.com/file.jpg` - will download file to specified directory (~/Desktop/pictures)
+
+`wget -O 1.jpg  https://some-site.com/file.jpg` - will download file to existing directory with specified name (1.jpg)
+
+`wget -i links-file.txt` - will download files from each link listed in file
+
+`wget --spider https://some-site.com/file.jpg` - will check if remote file exists, if not, responds 'broken lin'
+
+more opitons:
+`-q` - quiet mode, turn off wget output.
+
+`nv` - no verbose. Turn off verbose without being completely quiet, which means that error messages and basic information still get printed.
+
+
 
 
 grep --color -rnw '/Users/dsavchuk/gh/ucs-ansible' -e '- name: QUADRA-01' - paints with color recursively founded text which specified after argument  -e in folder wich specified after arguments -rnw
