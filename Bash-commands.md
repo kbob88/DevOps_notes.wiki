@@ -1,3 +1,23 @@
+# Search
+
+### Find files
+
+`find -name "file.jpg"` - will find file by name
+
+`find -name "*.jpg"` - will find all **jpg** files 
+
+`find ~/dir/subdir -name "*.jpg"` - will find all files in specified folder
+
+# Filtering output info
+
+### grep
+
+`grep "word" file.txt` - will find specific word in file
+
+`grep -c "word" file.txt` - will counts how many times the word appears in the text
+
+`grep -r "word" ~/` - will find word in home directory
+
 # Text view, input, output, edit
 
 ### View file in CMD
@@ -25,14 +45,45 @@ EOF
 `recive-some-output 2>> text.file` - will redirect output of errors to file. Like in previous case each time file content be **appended**
 
 ### Redirect **stdin** from file
-`some-script.sh < sometext.txt` - will redirect content of file to **stdin** like it typed in cmd.
+`some-script.sh < sometext.txt` - will redirect content of file to **stdin** like it typed in cmd
 
 # Pipes
 
 ### Redirection of streams
 `first-app | second-app | third-app` - will redirect **stdout** from **first-app** to (->) **stdin** of **second-app** than redirect **stdout** from of **second-app** to (->) **stdin** of **third-app**. _Example:_ `cat /etc/passwd | grep '/bin/zsh' | less`
 
+# Archives
+
+### Unpacking
+
+`unzip file.zip` - will unpack **zip** archive
+
+`gunzip file.gz` - will unpack **gz** archive and delite arhive file
+
+`tar -xvf file.tar` - will unpack **tar** archive
+
+`tar -zxvf file.tar.gz` - will unpack **tar.gz** archive with **gunzip**
+
+`tar -jxvf file.tar.bz2` - will unpack **tar.bz2** archive with **bunzip2**
+
+### Packing
+
+`zip archive_name.zip folder_with_files/*` - will archive all files in folder
+
+`tar -zcvf archive_name.tar.gz folder_with_files/*` - will pack files or folders to **tar** file and archive with **gzip**
+
+`tar -jcvf file.tar.bz2 folder_with_files/*` - will pack files or folders to **tar** file and archive with **bunzip2**
+
+**Not easyest way of creating arcive *.tar.gz**
+
+```
+tar -cvf archive_name.tar folder_with_files/*
+gzip archive_name.tar
+```
+ first line will add all files in folder to one file, second line will add .tar file in .gz arhive
+
 # Network
+
 ### Download files with **wget**
 `wget https://some-site.com/file.jpg` - will download file to existing directory
 
