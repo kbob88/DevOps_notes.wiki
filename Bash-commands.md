@@ -104,3 +104,17 @@ more opitons:
 
 
 grep --color -rnw '/Users/dsavchuk/gh/ucs-ansible' -e '- name: QUADRA-01' - paints with color recursively founded text which specified after argument  -e in folder wich specified after arguments -rnw
+
+### Hard drive interaction
+`lsblk` - will show all the drives with partitions
+`nvme list` - list a table with all NVMe devices, contains all info such S/N model name etc.
+`sudo parted /dev/nvme0n1 --script mklabel gpt` - create partition table GPT
+`sudo parted /dev/nvme0n1 --script mkpart primary exfat 0% 100%` - create a single partition
+`sudo mkfs.exfat -n TEST /dev/nvme0n1p1` - format the partition to exFAT for drive nvme0n1p1
+
+### Mount the Drive
+`sudo mkdir -p /mnt/TEST` - create a mount point
+`sudo mount /dev/nvme0n1p1 /mnt/TEST` - mount the partition
+`df -h | grep nvme` - verify the mount
+`blkid /dev/nvme0n1p1` - find the UUID of the partition (for auto-mount on reboot)
+`UUID=YOUR-UUID-HERE /mnt/DUT01 exfat defaults,nofail 0 0` - add this line to /etc/fstab (for auto-mount on reboot)
