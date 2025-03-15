@@ -108,6 +108,8 @@ grep --color -rnw '/Users/dsavchuk/gh/ucs-ansible' -e '- name: QUADRA-01' - pain
 ### Hard drive interaction
 `lsblk` - will show all the drives with partitions
 `nvme list` - list a table with all NVMe devices, contains all info such S/N model name etc.
+`sudo smartctl -A /dev/nvme0n1` - check NVMe device SMART information 
+`echo $PASSWORD | sudo -S smartctl -A /dev/nvme0n1` - run SMART information check programmaticaly enter 'sudo' password
 `sudo parted /dev/nvme0n1 --script mklabel gpt` - create partition table GPT
 `sudo parted /dev/nvme0n1 --script mkpart primary exfat 0% 100%` - create a single partition
 `sudo mkfs.exfat -n TEST /dev/nvme0n1p1` - format the partition to exFAT for drive nvme0n1p1
