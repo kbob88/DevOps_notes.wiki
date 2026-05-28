@@ -65,6 +65,7 @@ EOF
 `tar -zxvf file.tar.gz` - will unpack **tar.gz** archive with **gunzip**
 
 `tar -jxvf file.tar.bz2` - will unpack **tar.bz2** archive with **bunzip2**
+
 `tar -xf file.tar.xz` - will unpack **tar** archive compressed by **xz**
 
 ### Packing
